@@ -20,11 +20,13 @@
 - **多轮问答与大模型讲解**：支持 `extractive`（本地原文摘录）与 `llm`（Chat Completions 兼容大模型）双模式；支持多轮指代补全、推荐追问与严格引用编号校验。
 - **章节总结**：提供单行控制栏、代表性要点、证据覆盖统计与原文引用，并支持跳转到本章问答。
 - **会话隔离历史**：SQLite 按随机 `session_id`（UUID）与 `kb_id` 持久化问答历史，支持分页查看、单条删除与确认清空。
-- **自动化测试与开发评测**：后端与前端配有自动化测试，运行命令见下文；120 题前六章开发集混合检索 `Recall@5` 达 `0.9804`，课程外拒答率 `100%`。
+- **自动化测试与开发评测**：后端与前端配有自动化测试，运行命令见下文；120 题前六章开发集在 BM25 模式下 Recall@5 为 `0.3235`（门控误拒 69/102 道可答题，详见 `data/evaluation/hello-agents-ch01-06-v1/README.md`），该次未运行 hybrid；课程外拒答率 `100%`。
 
 > **待完成（对照任务书后续目标）**：将预置 Hello-Agents 语料从第 1—12 章扩展至第 1—15 章；构建 80 题独立验证/盲测集并产出三组对照实验报告；补充问答流式输出（SSE）。
 
 历史参考资料：[20 题历史种子基线](F:/桌面/毕设/docs/evaluation/bm25-seed-baseline.md) · [120 题开发集说明](F:/桌面/毕设/data/evaluation/hello-agents-ch01-06-v1/README.md) · [历史产品需求 V1.2](F:/桌面/毕设/docs/product/prd-v1.2.md)。
+
+当前状态文档（2026-11-28，与本 README 同步）：[产品需求 V1.3](F:/桌面/毕设/docs/product/prd-v1.3.md) · [问题定义现状 V2](F:/桌面/毕设/docs/product/problem-statement-v2.md) · [优先级行动计划 V2](F:/桌面/毕设/docs/product/prioritized-action-plan-v2.md) · [需求分析现状对照 V2](F:/桌面/毕设/docs/requirements-analysis-v2.md)。
 
 ## 安装与配置
 

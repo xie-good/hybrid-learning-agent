@@ -15,3 +15,5 @@ numpy>=2.0,<3.0
 pypdfium2>=4.0
 pillow>=10.0
 starlette
+# FastAPI 表单/文件上传（知识库 PDF/Markdown 上传接口）依赖，缺少时启动即崩溃。
+python-multipart>=0.0.9,<1.0
