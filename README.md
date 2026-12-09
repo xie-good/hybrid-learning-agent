@@ -35,7 +35,7 @@ Windows PowerShell：
 ```powershell
 Set-Location 'F:/桌面/毕设'
 & 'F:/桌面/毕设/.venv/Scripts/python.exe' -m pip install -r requirements.txt
-# 按需将 .env.example 的变量合并进本地 .env；不要把真实密钥提交到仓库。
+# 按需将 .env.example 的变量合并进本地 .env；
 ```
 
 核心配置位于 `F:/桌面/毕设/backend/config.py`，分为 5 组（14 个字段）：
