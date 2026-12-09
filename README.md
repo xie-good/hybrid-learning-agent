@@ -1,15 +1,7 @@
 # 知序 · 基于混合检索增强生成的课程学习助手
 
-基于 FastAPI + Vue 3 + SQLite + NumPy 的混合检索增强课程学习与文档伴读应用。内置 Hello-Agents 第 1—12 章预置课程语料，并支持自建多知识库上传 **PDF (`.pdf`) / Markdown (`.md`)** 文档，提供双栏无黑边原文伴读、混合检索问答、章节总结与会话历史管理。前端组件说明见 [Vue 工作台](F:/桌面/毕设/frontend/README.md)。
+基于 FastAPI + Vue 3 + SQLite + NumPy 的混合检索增强课程学习与文档伴读应用。内置 Hello-Agents 第 1—12 章预置课程语料，并支持自建多知识库上传 **PDF (`.pdf`) / Markdown (`.md`)** 文档，提供双栏无黑边原文伴读、混合检索问答、章节总结与会话历史管理。前端组件说明见 。
 
-## 第一次读这个项目
-
-文档对齐日期：2026-11-28。推荐阅读顺序：
-
-1. [项目运行流程与阅读路线](F:/桌面/毕设/docs/project-runtime-flow.md)：理解前后端数据流与核心模块协作。
-2. [实际目录与职责](F:/桌面/毕设/目录.md)：速查所有源码、测试与文档目录。
-3. [Vue 前端说明](F:/桌面/毕设/frontend/README.md) 与 [前端接口文档](F:/桌面/毕设/docs/frontend-api.md)：查看 5 个页面与伴读工作台实现。
-4. [后端接口文档](F:/桌面/毕设/docs/api-reference.md) 与 [OpenAPI 契约](F:/桌面/毕设/docs/openapi.json)：核对 21 个接口字段与错误码。
 
 ## 当前已实现功能
 
@@ -22,23 +14,7 @@
 - **会话隔离历史**：SQLite 按随机 `session_id`（UUID）与 `kb_id` 持久化问答历史，支持分页查看、单条删除与确认清空。
 - **自动化测试与开发评测**：后端与前端配有自动化测试，运行命令见下文；120 题前六章开发集在 BM25 模式下 Recall@5 为 `0.3235`（门控误拒 69/102 道可答题，详见 `data/evaluation/hello-agents-ch01-06-v1/README.md`），该次未运行 hybrid；课程外拒答率 `100%`。
 
-> **待完成（对照任务书后续目标）**：将预置 Hello-Agents 语料从第 1—12 章扩展至第 1—15 章；构建 80 题独立验证/盲测集并产出三组对照实验报告；补充问答流式输出（SSE）。
 
-历史参考资料：[20 题历史种子基线](F:/桌面/毕设/docs/evaluation/bm25-seed-baseline.md) · [120 题开发集说明](F:/桌面/毕设/data/evaluation/hello-agents-ch01-06-v1/README.md) · [历史产品需求 V1.2](F:/桌面/毕设/docs/product/prd-v1.2.md)。
-
-当前状态文档（2026-11-28，与本 README 同步）：[产品需求 V1.3](F:/桌面/毕设/docs/product/prd-v1.3.md) · [问题定义现状 V2](F:/桌面/毕设/docs/product/problem-statement-v2.md) · [优先级行动计划 V2](F:/桌面/毕设/docs/product/prioritized-action-plan-v2.md) · [需求分析现状对照 V2](F:/桌面/毕设/docs/requirements-analysis-v2.md)。
-
-## 安装与配置
-
-Windows PowerShell：
-
-```powershell
-Set-Location 'F:/桌面/毕设'
-& 'F:/桌面/毕设/.venv/Scripts/python.exe' -m pip install -r requirements.txt
-# 按需将 .env.example 的变量合并进本地 .env；
-```
-
-核心配置位于 `F:/桌面/毕设/backend/config.py`，分为 5 组（14 个字段）：
 
 | 分组 | 作用 | 默认运行需要填写吗 |
 | --- | --- | --- |
@@ -62,31 +38,10 @@ EMBEDDING_API_KEY=your-api-key
 MODEL_TIMEOUT=60
 ```
 
-## 本地启动
 
-后端（端口 8000）：
-
-```powershell
-Set-Location 'F:/桌面/毕设'
-& 'F:/桌面/毕设/.venv/Scripts/python.exe' -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
-```
-
-前端（端口 5173，另开终端）：
-
-```powershell
-Set-Location 'F:/桌面/毕设/frontend'
-npm ci
-npm run dev
-```
-
-- 前端工作台：[http://127.0.0.1:5173](http://127.0.0.1:5173)（Node.js 20.19+ 或 22.12+）
-- Swagger 文档：[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-- ReDoc 文档：[http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
-- 健康检查：[http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health)
 
 ## 接口一览
 
-完整字段与示例见 [后端接口文档](F:/桌面/毕设/docs/api-reference.md)、[前端接口文档](F:/桌面/毕设/docs/frontend-api.md) 与 [OpenAPI JSON](F:/桌面/毕设/docs/openapi.json)。
 
 ```text
 GET    /api/health                                        服务与语料/模型就绪状态
@@ -112,23 +67,3 @@ DELETE /api/history/{record_id}                           删除单条历史
 DELETE /api/history                                       清空当前会话历史
 ```
 
-## 测试与离线预处理
-
-运行全部自动化测试：
-
-```powershell
-# 后端测试
-Set-Location 'F:/桌面/毕设'
-& 'F:/桌面/毕设/.venv/Scripts/python.exe' -m unittest discover -s tests -p 'test_*.py'
-
-# 前端测试
-Set-Location 'F:/桌面/毕设/frontend'
-npm test
-```
-
-离线预处理与索引重建详见 [知识正文预处理说明](F:/桌面/毕设/docs/preprocessing.md)；同步静态 OpenAPI 契约运行：
-
-```powershell
-Set-Location 'F:/桌面/毕设'
-& 'F:/桌面/毕设/.venv/Scripts/python.exe' -m tools.export_openapi
-```
